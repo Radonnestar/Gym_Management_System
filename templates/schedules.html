@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedules - Gym Management</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h1 { color: #667eea; font-size: 1.5rem; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: #333; text-decoration: none; font-weight: 500; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .header { background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem; }
+        .header h2 { color: #333; margin-bottom: 1rem; }
+        .schedules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+        .schedule-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        .schedule-card h3 { color: #333; margin-bottom: 1rem; }
+        .schedule-info { color: #666; margin: 0.5rem 0; }
+        .btn { background: #667eea; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 10px; text-decoration: none; display: inline-block; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>📅 Training Schedules</h1>
+        <div class="nav-links">
+            <a href="javascript:history.back()">← Back</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="header">
+            <h2>All Schedules</h2>
+            {% if user_role == 'ADMIN' or user_role == 'TRAINER' %}
+            <a href="/create-schedule/" class="btn">+ Create New Schedule</a>
+            {% endif %}
+        </div>
+        <div class="schedules-grid">
+            {% for schedule in schedules %}
+            <div class="schedule-card">
+                <h3>{{ schedule.type }}</h3>
+                <p class="schedule-info">📅 Date: {{ schedule.date|date:"M d, Y" }}</p>
+                <p class="schedule-info">⏰ Time: {{ schedule.time|time:"g:i A" }}</p>
+
+                {% if schedule.trainer_id %}
+                    <p class="schedule-info">
+                        👨‍🏫 Trainer: {{ schedule.trainer_id.trainer_id.name }}
+                    </p>
+                {% else %}
+                    <p class="schedule-info">👨‍🏫 Trainer: Not Assigned</p>
+                {% endif %}
+
+                {% if user_role == 'MEMBER' %}
+                    {% if not schedule.member_id %}
+                        <a href="{% url 'book_schedule' schedule.schedule_id %}" class="btn">
+                            📌 Book Session
+                        </a>
+                    {% else %}
+                        <p style="color: green; font-weight: 600;">✔ Already Booked</p>
+                    {% endif %}
+                {% endif %}
+            </div>
+            {% empty %}
+            <p style="color: white; text-align: center; grid-column: 1/-1;">No schedules available</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

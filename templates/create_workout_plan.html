@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Workout Plan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem; }
+        .form-container { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 600px; width: 100%; }
+        .form-container h2 { color: #333; margin-bottom: 2rem; text-align: center; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; color: #333; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.875rem; border: 2px solid #e9ecef; border-radius: 10px; font-size: 1rem; font-family: inherit; }
+        .form-group textarea { min-height: 120px; }
+        .btn { width: 100%; background: #667eea; color: white; padding: 1rem; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .cancel-btn { width: 100%; background: white; color: #667eea; padding: 1rem; border: 2px solid #667eea; border-radius: 10px; margin-top: 1rem; text-decoration: none; display: block; text-align: center; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>💪 Create Workout Plan</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #666;">For: <strong>{{ member.name }}</strong></p>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Duration (days):</label>
+                <input type="number" name="duration" required min="1">
+            </div>
+            <div class="form-group">
+                <label>Level:</label>
+                <select name="level" required>
+                    <option value="BEGINNER">Beginner</option>
+                    <option value="INTERMEDIATE">Intermediate</option>
+                    <option value="ADVANCED">Advanced</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Description:</label>
+                <textarea name="description" required placeholder="Describe the workout plan..."></textarea>
+            </div>
+            <button type="submit" class="btn">Create Plan</button>
+            <a href="/trainer-dashboard/" class="cancel-btn">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

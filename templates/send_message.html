@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Message - Gym Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .form-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            width: 100%;
+            background: white;
+            color: #667eea;
+            padding: 1rem;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #f8f9fa;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #28a745;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h2>✉️ Send Message</h2>
+            <p>Communicate with trainers and administrators</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" id="messageForm">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="receiver_id">Send To:</label>
+                <select name="receiver_id" id="receiver_id" required>
+                    <option value="">-- Select Recipient --</option>
+                    {% for user in users %}
+                    <option value="{{ user.user_id }}">
+                        {{ user.name }} ({{ user.role }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea 
+                    name="message" 
+                    id="message" 
+                    required 
+                    placeholder="Type your message here..."
+                    maxlength="1000"
+                    oninput="updateCharCount()"
+                ></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span> / 1000 characters
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                📤 Send Message
+            </button>
+
+            <a href="/messages/" class="btn-cancel">
+                Cancel
+            </a>
+        </form>
+    </div>
+
+    <script>
+        function updateCharCount() {
+            const textarea = document.getElementById('message');
+            const charCount = document.getElementById('charCount');
+            charCount.textContent = textarea.value.length;
+        }
+
+        // Form validation
+        document.getElementById('messageForm').addEventListener('submit', function(e) {
+            const receiver = document.getElementById('receiver_id').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!receiver) {
+                e.preventDefault();
+                alert('Please select a recipient');
+                return;
+            }
+
+            if (!message) {
+                e.preventDefault();
+                alert('Please enter a message');
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = this.querySelector('.btn-submit');
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>

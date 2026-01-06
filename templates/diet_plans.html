@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diet Plans</title>
+</head>
+<body>
+<h2>🥗 My Diet Plans</h2>
+
+{% for plan in plans %}
+    <div>
+        <h3>Diet Plan #{{ plan.diet_id }}</h3>
+        <p>Calories: {{ plan.calorie_limit }}</p>
+        <p>Restrictions: {{ plan.restrictions }}</p>
+        <p>{{ plan.description }}</p>
+    </div>
+{% empty %}
+    <p>No diet plans available</p>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Plans</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .navbar { background: rgba(255, 255, 255, 0.95); padding: 1rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: #667eea; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .header { background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem; }
+        .plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+        .plan-card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .plan-card h3 { color: #333; margin-bottom: 1rem; }
+        .plan-info { color: #666; margin: 0.5rem 0; }
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.85rem; font-weight: 600; }
+        .badge.beginner { background: #d4edda; color: #155724; }
+        .badge.intermediate { background: #fff3cd; color: #856404; }
+        .badge.advanced { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>🏋️ Workout Plans</h1>
+        <div><a href="javascript:history.back()" style="color: #333; text-decoration: none; font-weight: 500;">← Back</a></div>
+    </nav>
+    <div class="container">
+        <div class="header">
+            <h2>My Workout Plans</h2>
+        </div>
+        <div class="plans-grid">
+            {% for plan in plans %}
+            <div class="plan-card">
+                <h3>Workout Plan #{{ plan.workout_id }}</h3>
+                <p class="plan-info"><span class="badge {{ plan.level|lower }}">{{ plan.level }}</span></p>
+                <p class="plan-info">⏱️ Duration: {{ plan.duration }} days</p>
+                <p class="plan-info">{{ plan.description }}</p>
+            </div>
+            {% empty %}
+            <p style="color: white; text-align: center; grid-column: 1/-1;">No workout plans available</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Gym Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h2 {
+            color: #333;
+            margin: 0;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            border-color: #667eea;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .messages-list {
+            display: none;
+        }
+
+        .messages-list.active {
+            display: block;
+        }
+
+        .message-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .message-item:hover {
+            transform: translateX(5px);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .message-from {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .message-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .message-text {
+            color: #333;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>💬 Messages</h1>
+        <div class="nav-links">
+            <a href="javascript:history.back()">← Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h2>Your Messages</h2>
+            <a href="/send-message/" class="btn">✉️ New Message</a>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('received')">
+                📥 Inbox ({{ received.count }})
+            </div>
+            <div class="tab" onclick="showTab('sent')">
+                📤 Sent ({{ sent.count }})
+            </div>
+        </div>
+
+        <!-- Received Messages Tab -->
+        <div id="received" class="messages-list active">
+            {% if received %}
+                {% for message in received %}
+                <div class="message-item">
+                    <div class="message-header">
+                        <span class="message-from">From: {{ message.sender_id.name }}</span>
+                        <span class="message-date">
+                            {{ message.date|date:"M d, Y" }} • {{ message.time|time:"g:i A" }}
+                        </span>
+                    </div>
+                    <p class="message-text">{{ message.message }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <h3>📬 No messages in inbox</h3>
+                <p>Your received messages will appear here</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sent Messages Tab -->
+        <div id="sent" class="messages-list">
+            {% if sent %}
+                {% for message in sent %}
+                <div class="message-item">
+                    <div class="message-header">
+                        <span class="message-from">To: {{ message.receiver_id.name }}</span>
+                        <span class="message-date">
+                            {{ message.date|date:"M d, Y" }} • {{ message.time|time:"g:i A" }}
+                        </span>
+                    </div>
+                    <p class="message-text">{{ message.message }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <h3>📭 No sent messages</h3>
+                <p>Messages you send will appear here</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            // Hide all message lists
+            document.querySelectorAll('.messages-list').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected message list
+            document.getElementById(tab).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

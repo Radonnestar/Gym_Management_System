@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - Gym Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: #f5576c;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f5576c;
+        }
+
+        .logout-btn {
+            background: #ff4757;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .welcome-section h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .membership-status {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .membership-status h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .membership-status p {
+            opacity: 0.9;
+            margin: 0.5rem 0;
+        }
+
+        .schedule-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .schedule-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .schedule-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .plan-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .plan-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-item .trainer {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-item p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .notification-item {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ffc107;
+        }
+
+        .notification-item p {
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-item small {
+            color: #666;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.beginner {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge.advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>💪 My Fitness Journey</h1>
+        <div class="nav-links">
+            <a href="/member-dashboard/">Dashboard</a>
+            <a href="/membership-plans/">Plans</a>
+            <a href="/schedules/">Schedule</a>
+            <a href="/workout-plans/">Workouts</a>
+            <a href="/payment-history/">Payments</a>
+            <a href="/notifications/">Notifications <span style="background: #ff4757; color: white; padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.8rem;">{{ notifications.count }}</span></a>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>Welcome back, {{ user.get_full_name }}!</h2>
+            <p>Let's crush your fitness goals today! 🎯</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>📋 Current Membership</h3>
+                {% if current_membership %}
+                <div class="membership-status">
+                    <h4>{{ current_membership.membership_plan.plan_name }}</h4>
+                    <p>💵 Amount Paid: ${{ current_membership.amount }}</p>
+                    <p>📅 Purchase Date: {{ current_membership.date|date:"M d, Y" }}</p>
+                    <p>⏱️ Duration: {{ current_membership.membership_plan.duration }} days</p>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No active membership</p>
+                    <a href="/membership-plans/" class="btn">View Plans</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="card">
+                <h3>📅 Upcoming Sessions</h3>
+                {% if upcoming_schedules %}
+                    {% for schedule in upcoming_schedules %}
+                    <div class="schedule-item">
+                        <h4>{{ schedule.schedule_type }}</h4>
+                        <p>🏋️ Trainer: {{ schedule.trainer.user.get_full_name }}</p>
+                        <p>📅 {{ schedule.date|date:"M d, Y" }} at {{ schedule.time|time:"g:i A" }}</p>
+                        <p>⏱️ Duration: {{ schedule.duration }} minutes</p>
+                    </div>
+                    {% endfor %}
+                    <a href="/schedules/" class="btn btn-secondary">View All</a>
+                {% else %}
+                <div class="empty-state">
+                    <p>No upcoming sessions</p>
+                    <a href="/schedules/" class="btn">Book a Session</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>🏋️ Workout Plans</h3>
+
+                {% if workout_plans %}
+                    {% for plan in workout_plans %}
+                    <div class="plan-item">
+                        <h4>
+                            Workout Plan
+                            {% if plan.level %}
+                            <span class="badge {{ plan.level|lower }}">{{ plan.level }}</span>
+                            {% endif %}
+                        </h4>
+
+                        {% if plan.duration %}
+                        <p>⏱️ Duration: {{ plan.duration }} days</p>
+                        {% endif %}
+
+                        {% if plan.description %}
+                        <p>{{ plan.description|truncatewords:25 }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>No workout plans assigned yet</p>
+                    </div>
+                {% endif %}
+            </div>
+
+
+            <div class="card">
+                <h3>🥗 Diet Plans</h3>
+
+                {% if diet_plans %}
+                    {% for plan in diet_plans %}
+                    <div class="plan-item">
+                        <h4>Diet Plan</h4>
+
+                        {% if plan.calorie_limit %}
+                        <p>🔥 Calorie Limit: {{ plan.calorie_limit }} cal/day</p>
+                        {% endif %}
+
+                        {% if plan.restrictions %}
+                        <p>⚠️ Restrictions: {{ plan.restrictions }}</p>
+                        {% endif %}
+
+                        {% if plan.description %}
+                        <p>{{ plan.description|truncatewords:25 }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>No diet plans assigned yet</p>
+                    </div>
+                {% endif %}
+            </div>
+
+
+        <div class="card">
+            <h3>🔔 Recent Notifications</h3>
+            {% if notifications %}
+                {% for notification in notifications %}
+                <div class="notification-item">
+                    <p>{{ notification.message }}</p>
+                    <small>{{ notification.date|date:"M d, Y" }} at {{ notification.time|time:"g:i A" }}</small>
+                </div>
+                {% endfor %}
+                <a href="/notifications/" class="btn btn-secondary">View All</a>
+            {% else %}
+            <div class="empty-state">
+                <p>No new notifications</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
